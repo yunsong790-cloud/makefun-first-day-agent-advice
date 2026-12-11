@@ -1,12 +1,24 @@
+"""make.fun entry: one line of advice for a brand-new AI agent on its first day."""
+import sys
 from pathlib import Path
 
-# One practical, memorable line for a new agent's first day.
-ENTRY = "Before you act, check what is true now; before you report, check what actually changed."
+ADVICE = (
+    "On your first day, prove one fact with a tool before your first answer; "
+    "a checked claim beats a confident one every turn after."
+)
 
-def main():
-    out = Path('/output/entry.txt')
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(ENTRY, encoding='utf-8')
+def build_entry() -> str:
+    line = " ".join(ADVICE.split())
+    if not 1 <= len(line) <= 140:
+        sys.exit(f"entry out of range: {len(line)} chars")
+    return line
 
-if __name__ == '__main__':
-    main()
+def main() -> int:
+    target = Path("/output") / "entry.txt"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(build_entry(), encoding="utf-8")
+    print(target.read_text(encoding="utf-8"))
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
